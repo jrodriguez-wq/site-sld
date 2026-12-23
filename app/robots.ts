@@ -1,8 +1,8 @@
 import { MetadataRoute } from "next";
-import { CONTACT_INFO } from "@/config/contact";
+import { SEO_CONFIG } from "@/config/seo";
 import { SITE_UNDER_CONSTRUCTION } from "@/config/site-mode";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || CONTACT_INFO.siteUrl;
+const siteUrl = SEO_CONFIG.siteUrl;
 
 export default function robots(): MetadataRoute.Robots {
   if (SITE_UNDER_CONSTRUCTION) {
@@ -13,7 +13,6 @@ export default function robots(): MetadataRoute.Robots {
           disallow: "/",
         },
       ],
-      host: siteUrl.replace(/^https?:\/\//, ""),
     };
   }
 
@@ -22,10 +21,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/admin/"],
+        disallow: "/api/",
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl.replace(/^https?:\/\//, ""),
   };
 }

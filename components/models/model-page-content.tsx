@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { Bed, Bath, Square, Car, ChevronLeft, ChevronRight, X, Maximize2 } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { YouTubeVideo } from "@/components/ui/youtube-video";
 import { PageContent } from "@/components/layout/page-container";
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Phone, ArrowRight } from "lucide-react";
 import { ModelData } from "@/types/model";
+import type { CatalogModel } from "@/lib/models/catalog";
 import { cn } from "@/lib/utils";
 import { MODEL_FLOORPLANS, getModelInteriorImages, getModelExteriorImages, getModelAmoImages } from "@/lib/models/model-images";
 import { getCloudinaryImageUrl } from "@/lib/cloudinary";
@@ -19,9 +20,10 @@ import { FloorplanMeasures } from "./floorplan-measures";
 
 interface ModelPageContentProps {
   modelData: ModelData & { images: string[] };
+  model: CatalogModel;
 }
 
-export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
+export const ModelPageContent = ({ modelData, model }: ModelPageContentProps) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [galleryImageIndex, setGalleryImageIndex] = useState(0);
@@ -31,10 +33,21 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const thumbnailContainerRef = useRef<HTMLDivElement | null>(null);
 
-  const { name, sqft, bedrooms, bathrooms, garage, price, description, youtubeUrl, images, sections } = modelData;
+  const { name, sqft, bedrooms, bathrooms, garage, description, youtubeUrl, images, sections } = modelData;
   
+  const specs = [
+    { label: "Square feet", value: sqft, icon: Square },
+    {
+      label: "Bedrooms",
+      value: model.dens ? `${bedrooms} + ${model.dens} dens` : bedrooms,
+      icon: Bed,
+    },
+    { label: "Bathrooms", value: bathrooms, icon: Bath },
+    { label: "Garage", value: `${model.garage} cars`, icon: Car },
+  ];
+
   // Use model name directly
-  const modelName = name;
+  const modelName = model.name;
   // Use description directly
   const modelDescription = description;
 
@@ -227,103 +240,43 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
             </div>
           </AnimatedSection>
 
-        {/* Model Information Section */}
-        <AnimatedSection delay={0.1}>
-          <section className="mt-6 sm:mt-8 md:mt-10 lg:mt-12">
-          <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
-            {/* Price Card - Featured */}
-            <Card className="lg:col-span-1 bg-gradient-to-br from-[#090040]/5 via-[#090040]/5 to-white border-2 border-[#090040]/20 shadow-lg hover:shadow-xl transition-all duration-200">
-              <CardHeader className="p-6">
-                <CardDescription className="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">
-                  Starting Price
-                </CardDescription>
-                <CardTitle className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#090040] to-[#090040] bg-clip-text text-transparent">
-                  {price}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6 pt-0 space-y-4">
-                <p className="text-sm text-gray-600 leading-relaxed">
-                  Contact us for current pricing and a model tour in LaBelle.
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* Features Grid - Modern Design */}
-            <div className="lg:col-span-2 grid grid-cols-2 md:grid-cols-4 gap-4">
-              <Card className="group hover:border-[#090040]/50 transition-all duration-200 hover:shadow-lg h-full flex flex-col bg-white">
-                <CardContent className="p-6 flex-1 flex flex-col items-center justify-center min-h-[200px]">
-                  <div className="flex flex-col items-center justify-center text-center space-y-4 w-full h-full">
-                    <div className="shrink-0 p-4 bg-[#090040]/10 rounded-xl group-hover:bg-[#090040]/20 group-hover:scale-110 transition-all duration-200">
-                      <Square className="w-8 h-8 text-[#090040]" />
-                    </div>
-                    <div className="flex-1 flex flex-col justify-center items-center w-full">
-                      <p className="text-3xl md:text-4xl font-black text-gray-900 leading-tight mb-1">{sqft}</p>
-                      <p className="text-sm text-gray-600 font-medium uppercase tracking-wide">
-                        Sqft
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="group hover:border-[#090040]/50 transition-all duration-200 hover:shadow-lg h-full flex flex-col bg-white">
-                <CardContent className="p-6 flex-1 flex flex-col items-center justify-center min-h-[200px]">
-                  <div className="flex flex-col items-center justify-center text-center space-y-4 w-full h-full">
-                    <div className="shrink-0 p-4 bg-[#090040]/10 rounded-xl group-hover:bg-[#090040]/20 group-hover:scale-110 transition-all duration-200">
-                      <Bed className="w-8 h-8 text-[#090040]" />
-                    </div>
-                    <div className="flex-1 flex flex-col justify-center items-center w-full">
-                      <p className="text-3xl md:text-4xl font-black text-gray-900 leading-tight mb-1">{bedrooms}</p>
-                      <p className="text-sm text-gray-600 font-medium uppercase tracking-wide">
-                        Bedrooms
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="group hover:border-[#090040]/50 transition-all duration-200 hover:shadow-lg h-full flex flex-col bg-white">
-                <CardContent className="p-6 flex-1 flex flex-col items-center justify-center min-h-[200px]">
-                  <div className="flex flex-col items-center justify-center text-center space-y-4 w-full h-full">
-                    <div className="shrink-0 p-4 bg-[#090040]/10 rounded-xl group-hover:bg-[#090040]/20 group-hover:scale-110 transition-all duration-200">
-                      <Bath className="w-8 h-8 text-[#090040]" />
-                    </div>
-                    <div className="flex-1 flex flex-col justify-center items-center w-full">
-                      <p className="text-3xl md:text-4xl font-black text-gray-900 leading-tight mb-1">{bathrooms}</p>
-                      <p className="text-sm text-gray-600 font-medium uppercase tracking-wide">
-                        Bathrooms
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="group hover:border-[#090040]/50 transition-all duration-200 hover:shadow-lg h-full flex flex-col bg-white">
-                <CardContent className="p-6 flex-1 flex flex-col items-center justify-center min-h-[200px]">
-                  <div className="flex flex-col items-center justify-center text-center space-y-4 w-full h-full">
-                    <div className="shrink-0 p-4 bg-[#090040]/10 rounded-xl group-hover:bg-[#090040]/20 group-hover:scale-110 transition-all duration-200">
-                      <Car className="w-8 h-8 text-[#090040]" />
-                    </div>
-                    <div className="flex-1 flex flex-col justify-center items-center w-full">
-                      <p className="text-xl md:text-2xl font-black text-gray-900 leading-tight mb-1">{garage}</p>
-                      <p className="text-sm text-gray-600 font-medium uppercase tracking-wide">
-                        Garage
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+        {/* Price and specs */}
+        <section aria-label="Price and size" className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-10">
+          <div className="rounded-2xl border border-slate-200 p-5 sm:p-6">
+            <h2 className="text-base font-semibold text-slate-700">Price of the finished home</h2>
+            <dl className="mt-2 divide-y divide-slate-200">
+              {model.prices.map((item) => (
+                <div key={item.community} className="flex items-baseline justify-between gap-4 py-3">
+                  <dt className="text-slate-700">{item.name}</dt>
+                  <dd className="font-numeric text-2xl font-semibold text-[#090040] sm:text-3xl">
+                    {item.price}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 text-sm text-slate-600">
+              Prices can change. Confirm with our LaBelle office.
+            </p>
           </div>
-          </section>
-        </AnimatedSection>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200">
+            {specs.map(({ label, value, icon: Icon }) => (
+              <div key={label} className="flex items-center gap-3 bg-white p-4 sm:p-5">
+                <Icon className="h-6 w-6 shrink-0 text-[#090040]" aria-hidden />
+                <div className="flex flex-col-reverse">
+                  <dt className="text-sm text-slate-600">{label}</dt>
+                  <dd className="font-numeric text-xl font-semibold text-slate-900">{value}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         {/* Description Section */}
         <AnimatedSection delay={0.15}>
           <section className="mt-8 sm:mt-10 md:mt-12 lg:mt-16">
           <div className="space-y-6">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-2 text-gray-900">About This Model</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-2 text-gray-900">About the {modelName}</h2>
               <div className="w-20 h-1 bg-gradient-to-r from-[#090040] to-[#090040] rounded-full"></div>
             </div>
             <Card className="border-2 border-gray-200 bg-white">
@@ -712,10 +665,10 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
           <section className="py-16 md:py-20 mt-16 lg:mt-20">
             <div className="bg-gradient-to-br from-[#090040] via-[#090040] to-[#090040] rounded-3xl p-8 md:p-12 lg:p-16 text-center shadow-2xl">
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
-                Interested in This Model?
+                Want to see the {modelName}?
               </h2>
               <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-                Get in touch with our team to learn more about this home and explore financing options
+                Call or book a visit and we will show you the finished home.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Button
@@ -734,8 +687,8 @@ export const ModelPageContent = ({ modelData }: ModelPageContentProps) => {
                   className="bg-white/10 hover:bg-white/20 text-white border-2 border-white/30 hover:border-white/50 px-8 py-6 rounded-full font-bold text-base md:text-lg backdrop-blur-sm transition-all duration-300"
                   asChild
                 >
-                  <Link href="/investment" className="flex items-center gap-2">
-                    Learn About Financing
+                  <Link href="/models" className="flex items-center gap-2">
+                    Compare floor plans
                     <ArrowRight className="w-5 h-5" />
                   </Link>
                 </Button>

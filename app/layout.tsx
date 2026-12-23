@@ -4,14 +4,12 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { SEO_CONFIG } from "@/config/seo";
-import { getLocalKeywords, getServiceKeywords } from "@/config/keywords";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ConsentRuntime } from "@/components/consent/consent-runtime";
 import { UnderConstruction } from "@/components/under-construction";
 import { SITE_UNDER_CONSTRUCTION } from "@/config/site-mode";
 import {
   generateOrganizationSchema,
-  generateLocalBusinessSchema,
   generateWebSiteSchema,
   generatePersonSchema,
 } from "@/lib/seo/structured-data";
@@ -41,21 +39,9 @@ const siteUrl = SEO_CONFIG.siteUrl;
 const constructionDescription =
   "Standard Land Development is rebuilding its website. Please check back soon.";
 
+const defaultTitle = "New Homes in LaBelle & Lehigh Acres, FL";
 const defaultDescription =
-  "Standard Land Development - Creating the opportunity of home ownership for American Families. Founded in 2016 by CEO Michael J. Newell. 2,877 homes built. 22% annual return to our lenders. Investment opportunities with 1st Position Lender Cash Program.";
-
-const allKeywords = [
-  "real estate investment",
-  "Southwest Florida",
-  "affordable housing",
-  "land development",
-  "construction financing",
-  "rent to own",
-  "Michael J. Newell",
-  "Standard Land Development",
-  ...getLocalKeywords(),
-  ...getServiceKeywords(),
-];
+  "Land developer and home builder in LaBelle, Florida. New concrete block homes in LaBelle and Lehigh Acres. Compare floor plans and prices.";
 
 export const metadata: Metadata = SITE_UNDER_CONSTRUCTION
   ? {
@@ -92,11 +78,10 @@ export const metadata: Metadata = SITE_UNDER_CONSTRUCTION
   : {
       metadataBase: new URL(siteUrl),
       title: {
-        default: `${siteName} | Investment Opportunities in Southwest Florida`,
+        default: `${defaultTitle} | ${siteName}`,
         template: `%s | ${siteName}`,
       },
       description: defaultDescription,
-      keywords: allKeywords,
       authors: [{ name: "Standard Land Development" }],
       creator: "Standard Land Development",
       publisher: "Standard Land Development",
@@ -122,20 +107,20 @@ export const metadata: Metadata = SITE_UNDER_CONSTRUCTION
         locale: "en_US",
         url: siteUrl,
         siteName: siteName,
-        title: `${siteName} | Investment Opportunities in Southwest Florida`,
+        title: `${defaultTitle} | ${siteName}`,
         description: defaultDescription,
         images: [
           {
             url: `${siteUrl}/og-image.jpg`,
             width: 1200,
             height: 630,
-            alt: "Standard Land Development — Affordable Homes in Southwest Florida",
+            alt: "Aerial view of the Caloosahatchee River in LaBelle, Florida",
           },
         ],
       },
       twitter: {
         card: "summary_large_image",
-        title: `${siteName} | Investment Opportunities in Southwest Florida`,
+        title: `${defaultTitle} | ${siteName}`,
         description: defaultDescription,
         images: [`${siteUrl}/og-image.jpg`],
       },
@@ -152,9 +137,6 @@ export const metadata: Metadata = SITE_UNDER_CONSTRUCTION
       },
       verification: {
         google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
-      },
-      alternates: {
-        canonical: siteUrl,
       },
       other: {
         "facebook-domain-verification": "52y0vaxl4stj4h9bpzby361n3bo68f",
@@ -184,7 +166,6 @@ export default function RootLayout({
 
   const globalSchemas = [
     generateOrganizationSchema(),
-    generateLocalBusinessSchema(),
     generateWebSiteSchema(),
     generatePersonSchema(),
   ];

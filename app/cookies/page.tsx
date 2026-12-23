@@ -1,10 +1,13 @@
 import { LegalPage } from "@/components/legal/legal-page";
 import { CONTACT_INFO } from "@/config/contact";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "Cookie Policy | Standard Land Development",
-  description: "Cookies used on the Standard Land Development website and how to accept or decline them.",
-};
+export const metadata = pageMetadata({
+  title: "Cookie Policy",
+  description:
+    "Cookies used on the Standard Land Development website and how to accept or decline them.",
+  path: "/cookies",
+});
 
 export default function CookiesPage() {
   return (

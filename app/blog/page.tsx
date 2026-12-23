@@ -1,25 +1,19 @@
-import { Metadata } from "next";
 import { PageHero } from "@/components/ui/page-hero";
 import { BlogCard } from "@/components/blog/blog-card";
 import { blogPosts, getFeaturedPosts } from "@/data/blog-posts";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
-import { CONTACT_INFO } from "@/config/contact";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { SEO_CONFIG } from "@/config/seo";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || CONTACT_INFO.siteUrl;
+const { siteUrl } = SEO_CONFIG;
 
-export const metadata: Metadata = {
-  title: "Blog — Community Stories & News | Standard Land Development",
+export const metadata = pageMetadata({
+  title: "Stories",
   description:
-    "Community impact stories, educational content, and company updates from Standard Land Development. Learn about our construction projects, relief efforts, and commitment to building homes for American families in Southwest Florida.",
-  alternates: { canonical: `${siteUrl}/blog` },
-  openGraph: {
-    title: "Blog — Community Stories & News | Standard Land Development",
-    description: "Community stories, educational content, and company updates from SLD.",
-    url: `${siteUrl}/blog`,
-    images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "SLD Blog" }],
-  },
-};
+    "Community stories, hurricane relief work and building know-how from Standard Land Development in LaBelle, Florida.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const featuredPosts = getFeaturedPosts();
@@ -32,7 +26,7 @@ export default function BlogPage() {
     <>
       <JsonLd data={breadcrumb} />
       <PageHero
-        title="Blog & News"
+        title="Stories"
         subtitle="Stories from Our Community"
         description="Stay updated with the latest news, community impact stories, and insights from Standard Land Development."
         backgroundImage="/recurses/foto-aerea.webp"

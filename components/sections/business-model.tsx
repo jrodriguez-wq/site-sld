@@ -9,32 +9,32 @@ const BusinessModel = () => {
       icon: FaBuilding,
       title: "Development",
       description:
-        "We develop high demand urban projects. The majority of our projects are located in South Florida.",
+        "We buy, plan and prepare the land ourselves, then build on it. Our homes are in LaBelle and Lehigh Acres.",
     },
     {
       icon: FaChartLine,
-      title: "Big Opportunity",
+      title: "Where growth is",
       description:
-        "South Florida is booming with growth. We build where families and communities are growing.",
+        "Southwest Florida keeps growing, and it needs homes people can afford. That is where we build.",
     },
     {
       icon: FaShieldAlt,
-      title: "Real Property Backed",
+      title: "Built to last",
       description:
-        "All of the capital we deploy is backed by real property.",
+        "Concrete block walls, a reinforced concrete foundation and impact-resistant windows.",
     },
     {
       icon: FaMapMarkedAlt,
-      title: "Comprehensive Analysis",
+      title: "Local research",
       description:
-        "Before entering a market we complete a comprehensive area analysis so the product we build is what the community needs most.",
+        "Before entering an area we study it, so what we build is what the community needs most.",
     },
   ];
 
   const problem = {
-    title: "Solving the American Affordable Housing Shortage",
+    title: "Homes people can afford",
     description:
-      "There is a shortage of 4 million+ homes. We are committed to addressing this crisis by building quality, affordable homes for American families.",
+      "We believe housing should take no more than a quarter of a household's income. That idea guides the size, finish and price of every floor plan.",
   };
 
   return (
@@ -59,10 +59,10 @@ const BusinessModel = () => {
               Our Mission
             </span>
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 mb-2 sm:mb-3 leading-tight">
-              Building the Future of Affordable Housing
+              How we keep homes attainable
             </h2>
             <p className="text-sm sm:text-base md:text-lg text-slate-600 font-normal leading-relaxed">
-              We develop high-demand urban projects across South Florida with a focus on families and communities.
+              One company handles the land and the construction, in two communities we know well.
             </p>
           </div>
 
@@ -111,11 +111,11 @@ const BusinessModel = () => {
                 {problem.description}
               </p>
               <Link
-                href="/investment"
+                href="/models"
                 className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-4 py-3 sm:px-6 sm:py-3 rounded-xl bg-white text-[#090040] font-semibold text-sm sm:text-base hover:bg-white/95 active:scale-[0.99] transition-colors touch-manipulation"
-                aria-label="Learn about our investment program"
+                aria-label="See floor plans and prices"
               >
-                Investment Program
+                See floor plans
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>

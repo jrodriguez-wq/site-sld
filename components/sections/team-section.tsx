@@ -28,20 +28,15 @@ const TeamSection = () => {
           transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
         <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-12 md:mb-14">
-          <span className="inline-flex items-center gap-2 sm:gap-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#D4AF37] mb-3 sm:mb-4">
-            <span className="w-5 sm:w-6 h-px bg-[#D4AF37]/50" />
-            Our Leadership
-            <span className="w-5 sm:w-6 h-px bg-[#D4AF37]/50" />
-          </span>
           <h2
             id="team-heading"
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] font-light tracking-tight text-white mb-2 sm:mb-4 px-1 leading-[1.2]"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.5rem] font-semibold tracking-tight text-white mb-2 sm:mb-4 px-1 leading-[1.2]"
             style={{ fontFamily: "var(--font-serif)" }}
           >
-            Building Dreams with Family Values
+            The people you will deal with
           </h2>
           <p className="text-sm sm:text-base text-white/80 max-w-2xl mx-auto leading-relaxed px-1">
-            Meet the team dedicated to creating affordable homeownership opportunities for American families.
+            Michael and Nader run the company day to day, and the phone numbers on this site are theirs.
           </p>
         </div>
 
@@ -72,20 +67,20 @@ const TeamSection = () => {
             </div>
             <div className="p-4 sm:p-5 md:p-6">
               <p className="text-white/90 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
-                Over 13 years of experience in real estate. Founded SLD in 2016 with a vision to build affordable homes for families in Southwest Florida.
+                Founded SLD in 2016 to build affordable homes in Southwest Florida.
               </p>
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-white/70 text-[11px] sm:text-xs">
                 <span className="flex items-center gap-1.5">
                   <Building2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden />
-                  17 Years
+                  17 years in real estate
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Home className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden />
-                  2,877 Homes
+                  2,877 homes
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Store className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden />
-                  1.3M sq/ft Commercial
+                  1.3M sq ft commercial
                 </span>
               </div>
             </div>
@@ -112,12 +107,12 @@ const TeamSection = () => {
                 <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-0.5 sm:mb-1">
                   Nader Hack
                 </h3>
-                <p className="text-xs sm:text-sm text-white/80">Chief Operating Officer · Operations Excellence</p>
+                <p className="text-xs sm:text-sm text-white/80">Standard Land Development</p>
               </div>
             </div>
             <div className="p-4 sm:p-5 md:p-6">
               <p className="text-white/90 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
-                Leading our operations with precision and dedication to ensure every project meets our high standards of quality and efficiency.
+                Leads day-to-day operations across our projects.
               </p>
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-white/70 text-[11px] sm:text-xs">
                 <span className="flex items-center gap-1.5">

@@ -1,10 +1,13 @@
 import { LegalPage } from "@/components/legal/legal-page";
 import { CONTACT_INFO } from "@/config/contact";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "Help & FAQ | Standard Land Development",
-  description: "How to tour models, reach the LaBelle office, and use this website.",
-};
+export const metadata = pageMetadata({
+  title: "Help",
+  description:
+    "How to tour a home, reach the LaBelle office and use this website.",
+  path: "/help",
+});
 
 export default function HelpPage() {
   return (

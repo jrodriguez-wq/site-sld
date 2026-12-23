@@ -1,72 +1,54 @@
 import type { Metadata } from "next";
 import { SEO_CONFIG } from "@/config/seo";
 
-type OpenGraphType = "website" | "article" | "book" | "profile" | "music.song" | "music.album" | "music.playlist" | "music.radio_station" | "video.movie" | "video.episode" | "video.tv_show" | "video.other";
-
-interface GenerateMetadataOptions {
+interface PageMetadataOptions {
+  /** Page title without the company name; the suffix is added here. */
   title: string;
+  /** Aim for 160 characters or less. */
   description: string;
-  canonical?: string;
-  keywords?: string[];
-  openGraph?: {
-    title?: string;
-    description?: string;
-    url?: string;
-    type?: OpenGraphType;
-    image?: string;
-  };
+  /** Site path, e.g. "/models". Use "/" for the home page. */
+  path: string;
+  /** Absolute URL or site path. Defaults to the site-wide share image. */
+  image?: string;
+  /** Skip the company suffix when the title already contains the name. */
+  absoluteTitle?: boolean;
 }
 
-export const generateMetadata = (options: GenerateMetadataOptions): Metadata => {
-  const {
-    title,
-    description,
-    canonical,
-    keywords = [],
-    openGraph,
-  } = options;
+export const absoluteUrl = (path: string): string =>
+  path.startsWith("http")
+    ? path
+    : `${SEO_CONFIG.siteUrl}${path === "/" ? "" : path}`;
+
+/** Single source for title, description, canonical and share tags. */
+export const pageMetadata = ({
+  title,
+  description,
+  path,
+  image = SEO_CONFIG.ogImage,
+  absoluteTitle = false,
+}: PageMetadataOptions): Metadata => {
+  const fullTitle = absoluteTitle ? title : `${title} | ${SEO_CONFIG.siteName}`;
+  const url = absoluteUrl(path);
+  const images = [{ url: absoluteUrl(image), alt: title }];
 
   return {
-    title: `${title} | ${SEO_CONFIG.siteName}`,
+    title: { absolute: fullTitle },
     description,
-    keywords: keywords.length > 0 ? keywords.join(", ") : undefined,
-    alternates: {
-      canonical: canonical || SEO_CONFIG.siteUrl,
-    },
+    alternates: { canonical: url },
     openGraph: {
-      title: openGraph?.title || title,
-      description: openGraph?.description || description,
-      url: openGraph?.url || canonical || SEO_CONFIG.siteUrl,
+      type: "website",
+      locale: "en_US",
       siteName: SEO_CONFIG.siteName,
-      type: (openGraph?.type || "website") as OpenGraphType,
-      images: openGraph?.image ? [{ url: openGraph.image }] : undefined,
+      title: fullTitle,
+      description,
+      url,
+      images,
     },
     twitter: {
       card: "summary_large_image",
-      title: openGraph?.title || title,
-      description: openGraph?.description || description,
+      title: fullTitle,
+      description,
+      images: images.map((item) => item.url),
     },
   };
-};
-
-export const generatePropertyMetadata = (
-  propertyName: string,
-  description: string,
-  imageUrl?: string,
-  price?: string
-): Metadata => {
-  const title = `${propertyName}${price ? ` - ${price}` : ""} | ${SEO_CONFIG.siteName}`;
-
-  return generateMetadata({
-    title: propertyName,
-    description,
-    canonical: `${SEO_CONFIG.siteUrl}/models/${propertyName.toLowerCase().replace(/\s+/g, "-")}`,
-    openGraph: {
-      title,
-      description,
-      url: `${SEO_CONFIG.siteUrl}/models/${propertyName.toLowerCase().replace(/\s+/g, "-")}`,
-      type: "website",
-      image: imageUrl,
-    },
-  });
 };

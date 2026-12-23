@@ -9,14 +9,14 @@ export const galleryImages: GalleryImage[] = [
   {
     id: "home-casa",
     src: "/recurses/casa.webp",
-    alt: "SLD suburban community with quality single-family homes and green lawns",
+    alt: "Finished white homes with metal roofs and green lawns",
     title: "Our Communities",
     category: "Homes",
   },
   {
     id: "home-casas",
     src: "/recurses/casas.webp",
-    alt: "Housing development with modern two-story homes and manicured landscaping",
+    alt: "Aerial view of a street of white single-story homes",
     title: "Quality Neighborhoods",
     category: "Homes",
   },
@@ -79,24 +79,10 @@ export const galleryImages: GalleryImage[] = [
   },
   // ——— Aerials ———
   {
-    id: "aerial-comunidad",
-    src: "/constructions/ComunidadC.webp",
-    alt: "Aerial view of completed SLD community with homes and landscaping",
-    title: "Completed Community",
-    category: "Aerials",
-  },
-  {
-    id: "aerial-ca3",
-    src: "/constructions/Ca3.webp",
-    alt: "Aerial view of suburban neighborhood with modern two-story homes",
-    title: "Aerial Neighborhood",
-    category: "Aerials",
-  },
-  {
     id: "aerial-foto",
     src: "/recurses/foto-aerea.webp",
-    alt: "Aerial view of SLD development and surrounding area",
-    title: "Development Overview",
+    alt: "Aerial view of the river and bridge in LaBelle, Florida",
+    title: "LaBelle",
     category: "Aerials",
   },
 ];
