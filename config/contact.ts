@@ -43,14 +43,13 @@ export const CONTACT_INFO = {
     linkedInCompany: "https://www.linkedin.com/in/standard-land-development-846520223/",
     linkedInMichael: "https://www.linkedin.com/in/michael-j-newell-556a82248/",
   },
-  /** Calendar link for scheduling calls (used on investment page and in ads). Replace with your Calendly, etc. */
-  scheduleCall: process.env.NEXT_PUBLIC_SCHEDULE_CALL_URL || "https://calendly.com",
-  /** Calendly inline widget URL for contact page (investors schedule a meeting). */
+  /** Calendly inline widget URL for contact page (visitors schedule a meeting). */
   calendlyInlineUrl:
     process.env.NEXT_PUBLIC_CALENDLY_INLINE_URL ||
     "https://calendly.com/contact-standardlanddevelopment/30min?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=090040",
   domain: "standardlanddevelopment.com",
-  siteUrl: "https://standardlanddevelopment.com",
+  /** Canonical host. The bare domain redirects here, so every SEO URL must use www. */
+  siteUrl: "https://www.standardlanddevelopment.com",
 };
 
 /** True when the URL is a Calendly event (user/event), not the marketing homepage. */

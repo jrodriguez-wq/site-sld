@@ -1,148 +1,108 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { useRef, useState } from "react";
 import { SITE_IMAGES } from "@/config/site-images";
 
-const EASE_SMOOTH = [0.25, 0.46, 0.45, 0.94] as const;
+interface HeroProps {
+  lowestPrice: string;
+}
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE_SMOOTH } },
-};
+const FACTS = [
+  { value: "2,877", label: "Homes delivered" },
+  { value: "2016", label: "Building since" },
+];
 
-const Hero = () => {
-  const reduceMotion = useReducedMotion();
-  const containerRef = useRef<HTMLElement>(null);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+/**
+ * The photo paints first and stays as the background. The video only loads on
+ * wider screens, and never when the visitor asked for less motion or less data.
+ */
+export function Hero({ lowestPrice }: HeroProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    const canPlay =
+      window.matchMedia("(min-width: 768px)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !connection?.saveData;
+    if (!video || !canPlay) return;
+
+    video.src = "/SLD-video1.mp4";
+    // Autoplay can be refused by the browser; the photo underneath stays visible.
+    video.play().catch(() => video.removeAttribute("src"));
+  }, []);
 
   return (
-    <motion.section
-      ref={containerRef}
-      className="relative overflow-hidden flex flex-col bg-[#090040] h-[calc(100dvh-var(--site-header-h))] max-h-[calc(100svh-var(--site-header-h))]"
-      initial={reduceMotion ? "visible" : "hidden"}
-      animate="visible"
-      variants={{
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.06, delayChildren: 0.08 } },
-      }}
-      aria-label="Standard Land Development — Southwest Florida home builder"
+    <section
+      className="relative flex min-h-[calc(100svh-var(--site-header-h))] flex-col overflow-hidden bg-[#090040] md:min-h-[min(44rem,calc(100svh-var(--site-header-h)))]"
+      aria-labelledby="hero-heading"
     >
-      <div className="absolute inset-0 z-0">
-        <Image
-          src={SITE_IMAGES.homeHero}
-          alt=""
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-      </div>
+      <Image
+        src={SITE_IMAGES.homeHero}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
       <video
-        autoPlay
+        ref={videoRef}
         loop
         muted
         playsInline
-        preload="auto"
-        poster={SITE_IMAGES.finishedHome}
-        onLoadedData={() => setIsVideoLoaded(true)}
-        onCanPlay={() => setIsVideoLoaded(true)}
-        onError={() => setIsVideoLoaded(true)}
-        className={`absolute inset-0 z-[1] w-full h-full object-cover object-center transition-opacity duration-500 ${
-          isVideoLoaded ? "opacity-100" : "opacity-0"
-        }`}
+        preload="none"
         aria-hidden="true"
-      >
-        <source src="/SLD-video1.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 z-[2] pointer-events-none" aria-hidden>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,transparent_0%,rgba(9,0,64,0.08)_50%,rgba(9,0,64,0.28)_100%)]" />
-        <div className="absolute inset-0 bg-linear-to-b from-[#090040]/20 via-transparent to-[#090040]/45" />
-      </div>
+        tabIndex={-1}
+        className="absolute inset-0 hidden h-full w-full object-cover md:block"
+      />
+      <div
+        className="absolute inset-0 bg-linear-to-t from-[#090040] via-[#090040]/65 to-[#090040]/30"
+        aria-hidden
+      />
 
-      <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-between px-4 sm:px-6 lg:px-10 py-4 sm:py-5 md:py-6">
-        <motion.div variants={fadeUp} className="flex flex-col items-center shrink-0">
-          <Image
-            src="/logos/sld-blanco.svg"
-            alt="Standard Land Development"
-            width={200}
-            height={64}
-            className="h-9 sm:h-11 md:h-12 w-auto max-w-[70vw]"
-            priority
-          />
-          <p className="mt-2 text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-white/80">
-            Est. 2016 · Southwest Florida
-          </p>
-        </motion.div>
-
-        <div className="flex-1 min-h-0 flex flex-col items-center justify-center text-center py-2">
-          <motion.h1
-            variants={fadeUp}
-            className="text-[clamp(1.75rem,6.5vw,3.75rem)] font-semibold text-white leading-[1.05] tracking-tight max-w-4xl"
-            style={{ fontFamily: "var(--font-serif, 'Playfair Display', Georgia, serif)" }}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pb-8 pt-24 sm:px-8 lg:px-10 lg:pb-12">
+        <h1
+          id="hero-heading"
+          className="max-w-3xl text-balance text-[clamp(2.25rem,7vw,4rem)] font-semibold leading-[1.08] tracking-tight text-white"
+          style={{ fontFamily: "var(--font-serif)" }}
+        >
+          New homes in LaBelle and Lehigh Acres, Florida
+        </h1>
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+          Standard Land Development develops the land and builds the house. Concrete block
+          homes from {lowestPrice}.
+        </p>
+        <div className="mt-6 flex flex-col gap-3 min-[420px]:flex-row">
+          <Link
+            href="/models"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-6 font-semibold text-[#090040] hover:bg-[#e4c04a]"
           >
-            Homes built in Florida
-          </motion.h1>
-          <motion.p
-            variants={fadeUp}
-            className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-white/85 max-w-xl leading-snug"
+            See floor plans
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/50 bg-[#090040]/40 px-6 font-semibold text-white hover:border-[#D4AF37]"
           >
-            2,877 homes delivered since 2016. Land development and construction from LaBelle.
-          </motion.p>
-          <motion.div
-            variants={fadeUp}
-            className="mt-4 sm:mt-6 flex flex-row flex-wrap items-center justify-center gap-2 sm:gap-3"
-          >
-            <Button
-              size="lg"
-              className="bg-[#D4AF37] hover:bg-[#e4c04a] text-[#090040] font-semibold rounded-lg px-5 sm:px-8 min-h-11 text-xs sm:text-sm tracking-wide uppercase"
-              asChild
-            >
-              <Link href="/contact" prefetch className="inline-flex items-center gap-2">
-                Schedule a visit
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border border-white/40 text-white hover:border-[#D4AF37] bg-[#090040]/50 rounded-lg px-5 sm:px-8 min-h-11 text-xs sm:text-sm tracking-wide uppercase"
-              asChild
-            >
-              <Link href="/models" prefetch>
-                View floor plans
-              </Link>
-            </Button>
-          </motion.div>
+            Schedule a visit
+          </Link>
         </div>
-
-        <motion.div variants={fadeUp} className="shrink-0 border-t border-white/15">
-          <div className="grid grid-cols-2 divide-x divide-white/15 max-w-3xl mx-auto">
-            <div className="py-3 sm:py-4 text-center">
-              <p className="text-lg sm:text-2xl md:text-3xl font-semibold font-numeric tabular-nums text-white">
-                2,877
-              </p>
-              <p className="mt-0.5 text-[10px] sm:text-xs uppercase tracking-[0.14em] text-white/70 font-semibold">
-                Homes delivered
-              </p>
+        <dl className="mt-8 flex gap-10 border-t border-white/20 pt-5">
+          {FACTS.map((fact) => (
+            <div key={fact.label} className="flex flex-col-reverse">
+              <dt className="text-sm text-white/80">{fact.label}</dt>
+              <dd className="font-numeric text-2xl font-semibold text-white sm:text-3xl">
+                {fact.value}
+              </dd>
             </div>
-            <div className="py-3 sm:py-4 text-center">
-              <p className="text-lg sm:text-2xl md:text-3xl font-semibold font-numeric tabular-nums text-white">
-                2016
-              </p>
-              <p className="mt-0.5 text-[10px] sm:text-xs uppercase tracking-[0.14em] text-white/70 font-semibold">
-                Building since
-              </p>
-            </div>
-          </div>
-        </motion.div>
+          ))}
+        </dl>
       </div>
-    </motion.section>
+    </section>
   );
-};
-
-export { Hero };
+}

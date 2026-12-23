@@ -1,25 +1,20 @@
-import type { Metadata } from "next";
-import { Locations } from "@/components/sections/locations";
+import { Communities } from "@/components/sections/communities";
+import { OfficeVisit } from "@/components/sections/office-visit";
 import { PageHero } from "@/components/ui/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
-import { CONTACT_INFO } from "@/config/contact";
 import { SITE_IMAGES } from "@/config/site-images";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { SEO_CONFIG } from "@/config/seo";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || CONTACT_INFO.siteUrl;
+const { siteUrl } = SEO_CONFIG;
 
-export const metadata: Metadata = {
-  title: "New Home Locations in Southwest Florida — LaBelle, Lehigh Acres | Standard Land Development",
+export const metadata = pageMetadata({
+  title: "New Homes in LaBelle and Lehigh Acres",
   description:
-    "Standard Land Development builds new affordable homes across Southwest Florida. Active communities in LaBelle (Hendry County), Lehigh Acres (Lee County), Fort Myers, Cape Coral, Naples, Immokalee, and Clewiston.",
-  alternates: { canonical: `${siteUrl}/locations` },
-  openGraph: {
-    title: "New Home Locations in Southwest Florida | Standard Land Development",
-    description: "Active communities in LaBelle, Lehigh Acres, Fort Myers, Cape Coral, Naples, and more.",
-    url: `${siteUrl}/locations`,
-    images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "SLD Locations — Southwest Florida" }],
-  },
-};
+    "See what we build in LaBelle and Lehigh Acres, Florida: floor plans and prices in each community, plus directions to our LaBelle office.",
+  path: "/locations",
+});
 
 export default function LocationsPage() {
   const breadcrumb = generateBreadcrumbSchema([
@@ -31,15 +26,12 @@ export default function LocationsPage() {
     <>
       <JsonLd data={breadcrumb} />
       <PageHero
-        title="Our Locations"
-        subtitle="Building Across South Florida"
-        description="Explore our development locations in South Florida. We develop projects in Palm Beach, Broward, Hendry, Glades, Collier and Lee counties."
+        title="Where we build"
+        description="New homes in LaBelle and Lehigh Acres, in Southwest Florida."
         backgroundImage={SITE_IMAGES.aerial}
-        badge="Where We Build"
       />
-      <div id="locations" className="scroll-mt-28">
-        <Locations />
-      </div>
+      <Communities />
+      <OfficeVisit />
     </>
   );
 }

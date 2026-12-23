@@ -1,4 +1,3 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { BlogCard } from "@/components/blog/blog-card";
@@ -8,22 +7,17 @@ import { ArrowRight, Newspaper } from "lucide-react";
 
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
-import { CONTACT_INFO } from "@/config/contact";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { SEO_CONFIG } from "@/config/seo";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || CONTACT_INFO.siteUrl;
+const { siteUrl } = SEO_CONFIG;
 
-export const metadata: Metadata = {
-  title: "SLD News — Press & Company Updates | Standard Land Development",
+export const metadata = pageMetadata({
+  title: "Company News",
   description:
-    "Latest press releases, news, and company updates from Standard Land Development. Building affordable homes in Southwest Florida since 2016. Community impact stories and milestone achievements.",
-  alternates: { canonical: `${siteUrl}/sld-news` },
-  openGraph: {
-    title: "SLD News — Press & Company Updates | Standard Land Development",
-    description: "Latest news and press from Standard Land Development. Building affordable homes in Southwest Florida since 2016.",
-    url: `${siteUrl}/sld-news`,
-    images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "SLD News" }],
-  },
-};
+    "Press releases and company updates from Standard Land Development, home builder in LaBelle, Florida.",
+  path: "/sld-news",
+});
 
 /** News and company updates (categories: news, company) */
 const newsCategories = ["news", "company"] as const;
@@ -44,9 +38,9 @@ export default function SLDNewsPage() {
     <>
       <JsonLd data={breadcrumb} />
       <PageHero
-        title="SLD News"
+        title="Company news"
         subtitle="News & Updates"
-        description="Latest news, press releases, and updates from Standard Land Development. Building opportunities for families across Southwest Florida."
+        description="Latest news, press releases, and updates from Standard Land Development."
         backgroundImage="/recurses/foto-aerea.webp"
         badge="News"
       />

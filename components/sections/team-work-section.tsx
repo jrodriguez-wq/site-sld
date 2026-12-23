@@ -27,7 +27,7 @@ const teamValues = [
     icon: Award,
     title: "Proven Results",
     description:
-      "With 2,877 successful projects, our track record speaks for itself. We deliver on time, on budget, and beyond expectations.",
+      "2,877 homes delivered since 2016 taught us how to plan crews, permits and materials.",
   },
 ];
 

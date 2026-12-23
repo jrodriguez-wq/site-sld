@@ -7,9 +7,12 @@ import Link from "next/link";
 import { getBlogPostBySlug, blogPosts } from "@/data/blog-posts";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/seo/structured-data";
-import { CONTACT_INFO } from "@/config/contact";
+import { SEO_CONFIG } from "@/config/seo";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || CONTACT_INFO.siteUrl;
+const { siteUrl } = SEO_CONFIG;
+
+export const dynamicParams = false;
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -26,25 +29,23 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getBlogPostBySlug(slug);
 
   if (!post) {
-    return {
-      title: "Post Not Found | Standard Land Development",
-    };
+    return {};
   }
 
-  return {
-    title: `${post.title} | Standard Land Development Blog`,
+  const metadata = pageMetadata({
+    title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `${siteUrl}/blog/${post.slug}` },
+    path: `/blog/${post.slug}`,
+    image: post.image,
+  });
+
+  return {
+    ...metadata,
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      url: `${siteUrl}/blog/${post.slug}`,
+      ...metadata.openGraph,
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
-      images: post.image
-        ? [{ url: post.image.startsWith("http") ? post.image : `${siteUrl}${post.image}`, width: 1200, height: 630, alt: post.title }]
-        : [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: post.title }],
     },
   };
 }
@@ -70,6 +71,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       year: "numeric",
       month: "long",
       day: "numeric",
+      timeZone: "UTC",
     });
   };
 

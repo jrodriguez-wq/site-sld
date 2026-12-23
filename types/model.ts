@@ -13,6 +13,7 @@ export interface ModelData {
   name: string;
   sqft: string;
   bedrooms: string;
+  dens?: string;
   bathrooms: string;
   garage: string;
   price: string;

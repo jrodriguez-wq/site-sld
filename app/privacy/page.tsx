@@ -1,11 +1,13 @@
 import { LegalPage } from "@/components/legal/legal-page";
 import { CONTACT_INFO } from "@/config/contact";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "Privacy Policy | Standard Land Development",
+export const metadata = pageMetadata({
+  title: "Privacy Policy",
   description:
-    "How Standard Land Development collects, uses, and protects personal information, including Florida and U.S. privacy rights.",
-};
+    "How Standard Land Development collects, uses and protects personal information, including Florida and U.S. privacy rights.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

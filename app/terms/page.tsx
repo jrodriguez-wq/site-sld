@@ -1,10 +1,13 @@
 import { LegalPage } from "@/components/legal/legal-page";
 import { CONTACT_INFO } from "@/config/contact";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "Terms of Use | Standard Land Development",
-  description: "Terms for using the Standard Land Development website.",
-};
+export const metadata = pageMetadata({
+  title: "Terms of Use",
+  description:
+    "Terms for using the Standard Land Development website.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -22,9 +25,9 @@ export default function TermsPage() {
         </p>
       </section>
       <section>
-        <h2>3. No investment offer on this page</h2>
+        <h2>3. No investment offer</h2>
         <p>
-          Nothing here is an offer to sell securities. Any lender or cash program is described on dedicated pages and remains subject to documents and law. Past results do not predict future results.
+          Nothing on this website is an offer to sell securities or a request to buy them.
         </p>
       </section>
       <section>

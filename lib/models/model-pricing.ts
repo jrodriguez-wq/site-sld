@@ -4,8 +4,10 @@ import { Community, ModelPricing } from "@/types/model";
  * Purchase prices (completed home) by community.
  * SLD does not sell Rent to Own — that program is M.J. Newell Homes only.
  *
- * LaBelle: Langdon, Emelia, Aurora, Delanie, Viana, Louisiana
- * Lehigh Acres: Langdon, Emelia, Delanie, Duplex
+ * LaBelle: Langdon, Emelia, Aurora, Delanie
+ * Lehigh Acres: Langdon, Emelia, Delanie, Viana, Louisiana, Duplex
+ *
+ * Keep in step with config/models-pricing.ts in the M.J. Newell Homes site.
  */
 export const MODEL_PRICING: Record<Community, Record<string, ModelPricing>> = {
   labelle: {
@@ -25,7 +27,7 @@ export const MODEL_PRICING: Record<Community, Record<string, ModelPricing>> = {
     },
     aurora: {
       price: "$359,900",
-      sqft: "2,077",
+      sqft: "2,277",
       bedrooms: "4",
       bathrooms: "3",
       garage: "2",
@@ -35,20 +37,6 @@ export const MODEL_PRICING: Record<Community, Record<string, ModelPricing>> = {
       sqft: "2,610",
       bedrooms: "3",
       bathrooms: "2",
-      garage: "3",
-    },
-    viana: {
-      price: "$449,900",
-      sqft: "2,978",
-      bedrooms: "4",
-      bathrooms: "3",
-      garage: "2",
-    },
-    louisiana: {
-      price: "$469,900",
-      sqft: "3,277",
-      bedrooms: "4",
-      bathrooms: "3",
       garage: "3",
     },
   },
@@ -74,10 +62,24 @@ export const MODEL_PRICING: Record<Community, Record<string, ModelPricing>> = {
       bathrooms: "2",
       garage: "3",
     },
+    viana: {
+      price: "$449,900",
+      sqft: "2,978",
+      bedrooms: "4",
+      bathrooms: "3",
+      garage: "2",
+    },
+    louisiana: {
+      price: "$469,900",
+      sqft: "3,277",
+      bedrooms: "4",
+      bathrooms: "3",
+      garage: "3",
+    },
     duplex: {
       price: "$510,000",
       sqft: "2,898",
-      bedrooms: "6",
+      bedrooms: "4",
       bathrooms: "4",
       garage: "2",
     },

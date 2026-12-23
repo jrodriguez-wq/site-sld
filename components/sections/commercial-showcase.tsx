@@ -6,14 +6,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "@/components/ui/container";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
-/** Only images from public/constructions — less is more. */
+/** Real job-site photos only. */
 const COMMERCIAL_IMAGES = [
-  { src: "/constructions/ComunidadC.webp", alt: "Completed community — finished homes and landscaping", title: "Completed Community" },
-  { src: "/constructions/Ca2.webp", alt: "Construction in progress — SLD project", title: "In Progress" },
-  { src: "/constructions/Ca1.webp", alt: "Development site — before completion", title: "Development" },
-  { src: "/constructions/Ca3.webp", alt: "Aerial view of neighborhood", title: "Aerial View" },
-  { src: "/constructions/Ca4.webp", alt: "Residential construction site", title: "Construction Site" },
-  { src: "/constructions/Ca5.webp", alt: "Commercial and residential build", title: "Build" },
+  { src: "/blog/1w5a0741-1.webp", alt: "Finished white commercial building with stone accents and a metal roof", title: "Finished building" },
+  { src: "/constructions/Ca4.webp", alt: "Concrete block walls and scaffolding on a job site", title: "Block walls" },
+  { src: "/constructions/Ca3.webp", alt: "Roof trusses over a concrete block shell", title: "Roof trusses" },
+  { src: "/constructions/casas/Casas2.webp", alt: "Crew finishing a freshly poured concrete slab", title: "Foundation" },
+  { src: "/constructions/casas/Casas3.webp", alt: "Open interior with roof trusses going up", title: "Structure" },
+  { src: "/constructions/Ca5.webp", alt: "Finishing materials stacked inside a building in progress", title: "Interior finishing" },
 ];
 
 export const CommercialShowcase = () => {
@@ -49,10 +49,10 @@ export const CommercialShowcase = () => {
               className="text-2xl sm:text-3xl md:text-4xl font-light tracking-tight text-slate-900 mb-2 sm:mb-4"
               style={{ fontFamily: "var(--font-serif)" }}
             >
-              Commercial &amp; Development
+              On the job site
             </h2>
             <p className="text-slate-600 text-sm sm:text-base max-w-lg mx-auto">
-              Selected projects from our construction portfolio.
+              How our commercial and residential work looks at each stage.
             </p>
           </div>
 

@@ -22,7 +22,7 @@ const logos = [
   {
     name: "Buildertrend",
     src: "/logos/bui.svg",
-    alt: "Build America Building America Logo",
+    alt: "Buildertrend logo",
   },
   {
     name: "Columbia",

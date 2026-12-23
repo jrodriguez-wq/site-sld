@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
   // navigates away and comes back, the browser uses the cached file and does not re-download.
   async headers() {
     return [
+      // Comes first: when two rules match, the last one wins, so assets keep their long cache.
+      // HTML pages: serve cached instantly, revalidate in background
+      {
+        source: "/(.*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=60, stale-while-revalidate=86400" }],
+      },
       {
         source: "/SLD-video1.mp4",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
@@ -70,11 +76,6 @@ const nextConfig: NextConfig = {
         source: "/favicon/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
-      // HTML pages: serve cached instantly, revalidate in background
-      {
-        source: "/(.*)",
-        headers: [{ key: "Cache-Control", value: "public, max-age=60, stale-while-revalidate=86400" }],
-      },
     ];
   },
   experimental: {
@@ -93,7 +94,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   async redirects() {
-    return [{ source: "/programs", destination: "/models", permanent: true }];
+    return [
+      { source: "/programs", destination: "/models", permanent: true },
+      // Temporary: the lender program page is offline until counsel approves its wording.
+      { source: "/investment", destination: "/business-model", permanent: false },
+    ];
   },
 };
 

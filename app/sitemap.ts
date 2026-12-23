@@ -1,40 +1,41 @@
 import { MetadataRoute } from "next";
-import { CONTACT_INFO } from "@/config/contact";
-import { blogPosts } from "@/data/blog-posts";
 import { SITE_UNDER_CONSTRUCTION } from "@/config/site-mode";
+import { blogPosts } from "@/data/blog-posts";
+import { MODEL_CATALOG } from "@/lib/models/catalog";
+import { absoluteUrl } from "@/lib/seo/metadata";
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || CONTACT_INFO.siteUrl;
-const now = new Date();
+const STATIC_PATHS = [
+  "/",
+  "/models",
+  "/locations",
+  "/commercial",
+  "/about",
+  "/business-model",
+  "/contact",
+  "/blog",
+  "/sld-news",
+  "/help",
+  "/privacy",
+  "/cookies",
+  "/terms",
+  "/accessibility",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (SITE_UNDER_CONSTRUCTION) {
     return [];
   }
 
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${baseUrl}/models`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/locations`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/commercial`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/investment`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.7 },
-    { url: `${baseUrl}/business-model`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/sld-news`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/cookies`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/help`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${baseUrl}/accessibility`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+  return [
+    ...STATIC_PATHS.map((path) => ({ url: absoluteUrl(path) })),
+    ...MODEL_CATALOG.map((model) => ({
+      url: absoluteUrl(`/models/${model.key}`),
+      images: [model.image],
+    })),
+    // Only blog posts carry a date we can stand behind.
+    ...blogPosts.map((post) => ({
+      url: absoluteUrl(`/blog/${post.slug}`),
+      lastModified: new Date(post.date),
+    })),
   ];
-
-  const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  return [...staticPages, ...blogPages];
 }

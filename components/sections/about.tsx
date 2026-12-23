@@ -26,11 +26,11 @@ const teamMembers = [
     role: "CEO & Founder",
     company: "Standard Land Development & M.J. Newell Homes",
     image: "/michael-ceo.webp",
-    bio: "Michael J. Newell founded Standard Land Development in 2016 with a clear mission: to build affordable homes for American families. With over 13 years of experience in real estate and construction, he leads both SLD and M.J. Newell Homes, overseeing the development of 2,877 homes across Southwest Florida. His vision—that housing should never exceed 25% of a family's income—guides every decision and has earned recognition in national media.",
+    bio: "Michael J. Newell founded Standard Land Development in 2016 with a clear mission: to build affordable homes in Southwest Florida. With 17 years of experience in real estate and construction, he leads both SLD and M.J. Newell Homes, overseeing the development of 2,877 homes across Southwest Florida. His vision—that housing should never exceed 25% of a family's income—guides every decision and has earned recognition in national media.",
     stats: [
-      { label: "17 Years", icon: Building2 },
-      { label: "2,877 Homes", icon: Home },
-      { label: "1.3M sq/ft Commercial", icon: Store },
+      { label: "17 years in real estate", icon: Building2 },
+      { label: "2,877 homes", icon: Home },
+      { label: "1.3M sq ft commercial", icon: Store },
     ],
     quote: "The power of a team is crucial. You must recruit individuals who are both strong and trustworthy. I knew in order to be successful, I'd have to enlist first-line powerhouses.",
   },
@@ -40,11 +40,11 @@ const teamMembers = [
     role: "COO & Director of Financial Operations",
     company: "Standard Land Development",
     image: "/recurses/coo.webp",
-    bio: "Nader Hack oversees operations and financial strategy at Standard Land Development. As COO and Director of Financial Operations, he ensures every project runs efficiently and meets the highest standards of quality. His expertise in financial planning and operational excellence has been instrumental in scaling SLD's impact while maintaining affordability for families.",
+    bio: "Nader Hack oversees operations and financial strategy at Standard Land Development. As COO and Director of Financial Operations, he ensures every project runs efficiently and meets the highest standards of quality. His expertise in financial planning and operational excellence has been instrumental in scaling SLD's impact while keeping homes affordable.",
     stats: [
       { label: "41 years in the mortgage industry", icon: Briefcase },
     ],
-    quote: "Precision in operations and integrity in numbers—that's how we deliver quality homes that families can actually afford.",
+    quote: "Precision in operations and integrity in numbers—that's how we deliver quality homes that people can actually afford.",
   },
 ];
 
@@ -54,7 +54,7 @@ const About = () => {
       icon: Home,
       title: "Affordable Housing",
       description:
-        "We believe affordable housing should be no more than 25% of monthly income, ensuring families can live comfortably.",
+        "We believe affordable housing should be no more than 25% of monthly income, so there is room left to live comfortably.",
     },
     {
       icon: Handshake,
@@ -66,7 +66,7 @@ const About = () => {
       icon: Users,
       title: "Team Mentality",
       description:
-        "We believe in harnessing each team member's individual strengths to achieve multi-linear success throughout the organization.",
+        "We believe in harnessing each team member's individual strengths so the whole company does better work.",
     },
     {
       icon: Award,
@@ -104,12 +104,12 @@ const About = () => {
               <div className="space-y-4 sm:space-y-5 text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed">
                 <p>
                   Standard Land Development was founded in 2016 by CEO Michael J. Newell.
-                  With over 13 years in real estate, Michael opened his business with a clear
-                  mission: build affordable homes for families in Southwest Florida.
+                  He opened the company with a clear mission: build affordable homes in
+                  Southwest Florida.
                 </p>
                 <p>
-                  Today, we continue that mission with dedication, integrity, and a commitment
-                  to excellence—helping 2,877 families achieve their dream of homeownership.
+                  Since then we have delivered 2,877 homes. We develop the land and build the
+                  house ourselves, so one team is responsible from the first survey to the keys.
                 </p>
               </div>
             </div>
@@ -247,10 +247,10 @@ const About = () => {
                   <div className="p-2.5 sm:p-3 bg-[#090040]/10 rounded-xl shrink-0">
                     <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-[#090040]" aria-hidden="true" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-slate-900">Vision for 2026</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900">Our Vision</h3>
                 </div>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  By 2026, Standard Land Development continues to deliver new construction communities across Southwest Florida, with the same in-house land development and homebuilding process.
+                  To keep delivering new homes in LaBelle and Lehigh Acres with the same in-house land development and building process.
                 </p>
               </div>
             </div>
@@ -258,7 +258,7 @@ const About = () => {
               <div className="relative aspect-4/3 rounded-xl sm:rounded-2xl overflow-hidden shadow-xl border border-slate-100">
                 <Image
                   src="/recurses/foto-aerea.webp"
-                  alt="Aerial view of SLD development"
+                  alt="Aerial view of the Caloosahatchee River and bridge in LaBelle, Florida"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"

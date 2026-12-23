@@ -35,7 +35,6 @@ const footerColumns = [
     links: [
       { href: "/sld-news", label: "Company news" },
       { href: "/blog", label: "Stories" },
-      { href: "/investment", label: "Cash program" },
       { href: "/business-model", label: "Our mission" },
     ],
   },
@@ -46,7 +45,6 @@ const footerColumns = [
       { href: "/cookies", label: "Cookie Policy" },
       { href: "/terms", label: "Terms of Use" },
       { href: "/accessibility", label: "Accessibility" },
-      { href: "/help", label: "Help" },
     ],
   },
 ];
@@ -138,7 +136,7 @@ const Footer = () => {
                 <p className="text-sm font-medium italic text-[#D4AF37] mb-1">
                   &quot;We Build so American Families can OWN the American Dream, NOT rent the American Dream&quot;
                 </p>
-                <p className="text-xs text-white/50">— Michael J. Newell, CEO</p>
+                <p className="text-xs text-white/75">— Michael J. Newell, CEO</p>
               </div>
               <div className="space-y-3">
                 <div className="space-y-2">
@@ -224,9 +222,9 @@ const Footer = () => {
               </div>
               <div className="mt-6 pt-6 border-t border-white/10">
                 <p className="text-xs font-semibold text-[#D4AF37] mb-2 uppercase tracking-wider">Our Impact</p>
-                <ul className="space-y-1.5 text-xs text-white/50">
-                  <li>2,877 Homes Built</li>
-                  <li>2,877 Happy Families</li>
+                <ul className="space-y-1.5 text-xs text-white/75">
+                  <li>2,877 homes delivered</li>
+                  <li>Building since 2016</li>
                 </ul>
               </div>
             </div>
@@ -242,7 +240,7 @@ const Footer = () => {
                     <ul className="space-y-3">
                       {column.links.map((link) => {
                         const isExternal = "external" in link && link.external;
-                        const className = "text-white/50 hover:text-[#D4AF37] transition-colors text-sm flex items-center gap-2 group";
+                        const className = "text-white/75 hover:text-[#D4AF37] transition-colors text-sm flex min-h-8 items-center gap-2 group";
                         return (
                           <li key={link.href + link.label}>
                             {isExternal ? (
@@ -275,10 +273,10 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="py-5 sm:py-6 border-t border-white/5">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-white/55 text-xs text-center sm:text-left max-w-xl leading-relaxed">
+            <p className="text-white/70 text-xs text-center sm:text-left max-w-xl leading-relaxed">
               We are pledged to the letter and spirit of U.S. policy for the achievement of equal housing opportunity throughout the Nation. We encourage and support an affirmative advertising and marketing program in which there are no barriers to obtaining housing because of race, color, religion, sex, handicap, familial status, or national origin.
             </p>
-            <p className="text-white/35 text-[11px] text-center sm:text-right">
+            <p className="text-white/65 text-[11px] text-center sm:text-right">
               © {currentYear} Standard Land Development. All rights reserved.
             </p>
             <button

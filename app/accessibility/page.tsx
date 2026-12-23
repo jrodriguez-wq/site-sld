@@ -1,10 +1,13 @@
 import { LegalPage } from "@/components/legal/legal-page";
 import { CONTACT_INFO } from "@/config/contact";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata = {
-  title: "Accessibility | Standard Land Development",
-  description: "Accessibility commitment for standardlanddevelopment.com.",
-};
+export const metadata = pageMetadata({
+  title: "Accessibility",
+  description:
+    "Our accessibility commitment and how to ask for help using this website or visiting our office.",
+  path: "/accessibility",
+});
 
 export default function AccessibilityPage() {
   return (

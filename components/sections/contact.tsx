@@ -184,7 +184,7 @@ const Contact = () => {
         {/* Intro Text - compact on mobile */}
         <div className="mx-auto max-w-4xl text-center mb-8 sm:mb-12 md:mb-16 lg:mb-20 px-1">
           <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-700 font-medium max-w-2xl mx-auto">
-            Ready to start your real estate journey? Contact us today to learn more about our services and how we can help you.
+            Pick a time on the calendar, send a message or call Michael or Nader directly.
           </p>
         </div>
 

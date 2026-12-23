@@ -6,7 +6,7 @@ import { SITE_UNDER_CONSTRUCTION } from "@/config/site-mode";
  * While under construction: every page and API hits the placeholder home.
  * Static assets (_next, images, favicon, logos) stay reachable for the page itself.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   if (!SITE_UNDER_CONSTRUCTION) {
     return NextResponse.next();
   }

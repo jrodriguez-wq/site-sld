@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { SITE_UNDER_CONSTRUCTION } from "@/config/site-mode";
 import { HomePageContent } from "@/components/home-page-content";
+import { LOWEST_PRICE } from "@/lib/models/catalog";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = SITE_UNDER_CONSTRUCTION
   ? {
@@ -9,12 +11,11 @@ export const metadata: Metadata = SITE_UNDER_CONSTRUCTION
         "Standard Land Development is rebuilding its website. Please check back soon.",
       robots: { index: false, follow: false },
     }
-  : {
-      title:
-        "Affordable New Homes in Southwest Florida | Standard Land Development",
-      description:
-        "Standard Land Development builds new homes in Southwest Florida. 2,877 homes delivered since 2016. Floor plans, communities, and commercial construction from LaBelle, Florida.",
-    };
+  : pageMetadata({
+      title: "New Homes in LaBelle & Lehigh Acres, FL",
+      description: `Standard Land Development builds concrete block homes in LaBelle and Lehigh Acres, Florida, from ${LOWEST_PRICE}. Compare seven floor plans and book a visit.`,
+      path: "/",
+    });
 
 export default function Home() {
   if (SITE_UNDER_CONSTRUCTION) {
